@@ -20,7 +20,5 @@ Public registration always creates a Participant. Only a SuperAdmin can create O
 ## Run locally
 See `START_HERE.txt` for exact Windows PowerShell commands. Prerequisites: .NET 10 SDK and Node.js 20+.
 
-Development SuperAdmin: `admin@xyzevents.local` / `ChangeThisAdmin!2026`. Development only; change before sharing/deployment.
-
 ## Production checklist
 Replace development secrets, use HTTPS and a production database, configure CORS, add email verification/password reset, audit logging, pagination, robust integration/concurrency tests, monitoring and deployment configuration. Never commit real secrets.
