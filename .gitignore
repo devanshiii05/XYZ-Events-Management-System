@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/node_modules/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+.vscode/
+.DS_Store

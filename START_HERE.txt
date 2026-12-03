@@ -1,0 +1,51 @@
+XYZ EVENTS MANAGEMENT SYSTEM — COMPLETE CAPSTONE SOURCE
+.NET 10 Web API + React/Vite + SQLite + JWT
+
+FEATURES
+- Three roles: SuperAdmin, Organiser, Participant
+- JWT authentication; public registration always creates Participant accounts
+- Development-only SuperAdmin seed account
+- SuperAdmin user/role management and global administration
+- Organiser dashboard; organisers can manage only their own events and bookings
+- Event create, edit, publish, unpublish, cancel and delete
+- Participant event browsing, seat booking, cancellation and booking history
+- Capacity limits and waitlist queue promotion after a confirmed booking is cancelled
+- Dashboard summaries, event attendance reports and CSV export
+- Swagger and health endpoint
+
+REQUIREMENTS
+- .NET 10 SDK
+- Node.js 20 or newer
+
+START BACKEND (PowerShell)
+1. Open VS Code terminal.
+2. cd .\backend\EventManagement.Api
+3. $env:ASPNETCORE_ENVIRONMENT = "Development"
+4. dotnet restore
+5. dotnet run --no-launch-profile --urls http://localhost:5080
+6. Swagger: http://localhost:5080/swagger
+7. Health: http://localhost:5080/health
+
+START FRONTEND (second terminal)
+1. cd .\frontend
+2. npm install
+3. npm run dev
+4. Open http://localhost:5173
+
+DEVELOPMENT SUPER ADMIN
+Email: admin@xyzevents.local
+Password: ChangeThisAdmin!2026
+Change this password before sharing or deployment. The seed runs only in Development.
+If the same email already exists in the development database with legacy role Admin, startup upgrades that seeded account to SuperAdmin without changing its password.
+
+CREATE ORGANISER
+Sign in as SuperAdmin > User & role management > create organiser account.
+Organiser accounts are not publicly self-registered. Public sign-up creates Participant only.
+
+DATABASE
+SQLite file events.db is created in the backend working directory. Back up this file before replacing project files. Existing database data is retained; this version uses the same existing core tables/columns.
+
+SECURITY NOTES
+- Development JWT key and SuperAdmin password are for local testing only. Replace both with environment variables / secrets before deployment.
+- HTTPS, production database, email verification, password reset, audit logging and full integration/concurrency stress testing should be added before production use.
+- Do not commit real secrets or use the sample credentials in production.
